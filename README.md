@@ -133,8 +133,8 @@ The following signals are compared:
 
 | Signal | Pre-Synthesis | Post-Synthesis |
 |---|---|---|
-| RV_TO_DAC[9:0] | 27530  | 088 |
-| OUT | 27530 | 088 |
+| RV_TO_DAC[9:0] | 27530  | 27530 |
+| OUT | 088 | 088 |
 
 ## 6. Initial X Values and Reset Behavior
 
