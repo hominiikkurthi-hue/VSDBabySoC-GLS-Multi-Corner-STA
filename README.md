@@ -80,6 +80,10 @@ The PLL and DAC are treated as analog macro models and are not synthesized as or
 
 The generated netlist is used for post-synthesis simulation.
 
+**Pre-Synthesis RTL Simulation Waveform of VSDBabySoC Using GTKWave**
+<img width="959" height="530" alt="task3presynthesis" src="https://github.com/user-attachments/assets/b78acb51-05c5-4f50-b97c-fe4a30ff89cf" />
+
+
 ---
 
 ## 4. Post-Synthesis Simulation (Gate-Level Simulation)
