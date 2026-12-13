@@ -169,3 +169,179 @@ The initial X values are therefore associated with the initialization and reset 
 *Figure 6: Initial post-synthesis waveform showing unknown values and reset behavior.*
 
 ---
+# Step 2: 13-Corner Reference Static Timing Analysis (STA)
+
+## 1. Objective
+
+In this step, I performed Static Timing Analysis (STA) on the synthesized VSDBabySoC design using OpenSTA.
+
+The main purpose was to understand how the design behaves under different process, voltage, and temperature (PVT) conditions. I analysed the design across 13 PVT corners and collected the setup slack, hold slack, Worst Negative Slack (WNS), and Total Negative Slack (TNS).
+
+This analysis provides a reference timing baseline that can be compared with the custom timing constraints in the next step.
+
+## 2. Tools and Technologies Used
+
+- **Yosys 0.52** – RTL synthesis and netlist generation.
+- **OpenSTA 2.0.17** – Static Timing Analysis.
+- **Sky130 HD Standard Cell Library** – Standard-cell timing information.
+- **Verilog** – Synthesized design netlist.
+- **TCL and SDC** – STA execution and timing constraints.
+- **Ubuntu** – Linux environment for running the tools.
+
+## 3. Design Information
+
+The synthesized VSDBabySoC netlist was used as the input for timing analysis.
+
+| Parameter | Description |
+|---|---|
+| Design name | VSDBabySoC |
+| Top module | `vsdbabysoc` |
+| Synthesized netlist | `output/synth/vsdbabysoc.synth.v` |
+| Clock pin | `pll/CLK` |
+| Clock period | 10 ns |
+| Standard-cell library | Sky130 HD |
+| PLL library | `src/lib/avsdpll.lib` |
+| DAC library | `src/lib/avsddac.lib` |
+| STA tool | OpenSTA 2.0.17 |
+
+## 4. Reference Timing Constraints
+
+For the reference analysis, I used a clock period of 10 ns at the PLL clock output.
+
+The SDC file is named `vsdbabysoc_ref.sdc`.
+
+The timing constraint used is:
+
+```tcl
+set_units -time ns
+
+create_clock -name clk -period 10 [get_pins pll/CLK]
+```
+
+No clock uncertainty or input/output delay constraints were added in this reference analysis. This provides the baseline for the later custom STA experiment.
+
+## 5. PVT Corners Analysed
+
+I performed the timing analysis using the following 13 PVT corners from the Sky130 HD library:
+
+1. `tt_025C_1v80`
+2. `ff_100C_1v65`
+3. `ff_100C_1v95`
+4. `ff_n40C_1v56`
+5. `ff_n40C_1v65`
+6. `ff_n40C_1v76`
+7. `ss_100C_1v40`
+8. `ss_100C_1v60`
+9. `ss_n40C_1v28`
+10. `ss_n40C_1v35`
+11. `ss_n40C_1v40`
+12. `ss_n40C_1v44`
+13. `ss_n40C_1v76`
+
+Each corner represents a different operating condition of the standard-cell library. Analysing all these corners helps identify timing behaviour under different operating conditions.
+
+## 6. STA Execution Flow
+
+I used OpenSTA to analyse the synthesized netlist with the corresponding timing libraries and reference SDC constraints.
+
+The analysis flow includes the following operations:
+
+1. Read the Sky130 HD standard-cell Liberty file.
+2. Read the PLL and DAC timing models.
+3. Load the synthesized VSDBabySoC Verilog netlist.
+4. Link the design using `vsdbabysoc` as the top module.
+5. Read the reference SDC file.
+6. Perform maximum-delay analysis for setup timing.
+7. Perform minimum-delay analysis for hold timing.
+8. Collect WNS and TNS values.
+9. Repeat the analysis for all 13 PVT corners.
+
+I automated the corner-wise execution using a shell script.
+
+Command used:
+
+```bash
+cd ~/VSDBabySoC
+./run_ref_sta.sh
+```
+
+The script executes the STA analysis for all 13 corners and generates the corresponding timing reports.
+
+## 7. 13-Corner Reference STA Results
+
+After completing the analysis, I collected the worst setup slack, worst hold slack, WNS, and TNS values for each PVT corner.
+
+The results are shown below.
+
+| S.No | PVT Corner | Setup Slack (ns) | Hold Slack (ns) | WNS (ns) | TNS (ns) |
+|---:|---|---:|---:|---:|---:|
+| 1 | tt_025C_1v80 | -0.6006 | +0.3156 | -0.6006 | -151.4234 |
+| 2 | ff_100C_1v65 | +0.8536 | +0.2545 | 0.0000 | 0.0000 |
+| 3 | ff_100C_1v95 | +2.3544 | +0.2007 | 0.0000 | 0.0000 |
+| 4 | ff_n40C_1v56 | -0.6071 | +0.2978 | -0.6071 | -152.9207 |
+| 5 | ff_n40C_1v65 | +0.4706 | +0.2609 | 0.0000 | 0.0000 |
+| 6 | ff_n40C_1v76 | +1.4009 | +0.2296 | 0.0000 | 0.0000 |
+| 7 | ss_100C_1v40 | -15.8080 | +0.9140 | -15.8080 | -10371.4307 |
+| 8 | ss_100C_1v60 | -8.5235 | +0.6491 | -8.5235 | -4605.1899 |
+| 9 | ss_n40C_1v28 | **-83.9996** | +1.8393 | **-83.9996** | **-43645.5273** |
+| 10 | ss_n40C_1v35 | -50.3618 | +1.3567 | -50.3618 | -28150.7598 |
+| 11 | ss_n40C_1v40 | -37.1827 | +1.1337 | -37.1827 | -21274.0566 |
+| 12 | ss_n40C_1v44 | -30.8468 | +0.9987 | -30.8468 | -17277.7363 |
+| 13 | ss_n40C_1v76 | -6.7292 | +0.5104 | -6.7292 | -3480.9878 |
+
+## 8. Observations from the Results
+
+After comparing the results from all 13 corners, I observed the following:
+
+- The worst setup slack is **-83.9996 ns** at `ss_n40C_1v28`.
+- The best setup slack is **+2.3544 ns** at `ff_100C_1v95`.
+- The minimum hold slack is **+0.2007 ns** at `ff_100C_1v95`.
+- Setup timing violations are observed in **9 out of 13 corners**.
+- All 13 corners have positive hold slack, indicating no hold violations in these reports.
+- Four corners have positive setup slack, meaning their worst setup paths meet the reference timing requirement.
+
+The slow-process corners generally show larger negative setup slack in these results.
+
+## 9. Timing Report Generation
+
+OpenSTA generated individual timing reports for the analysed PVT corners.
+
+The reports are stored in the `reports_ref/` directory.
+
+Each report contains:
+
+- Startpoint and endpoint information.
+- Maximum-delay timing information for setup.
+- Minimum-delay timing information for hold.
+- Setup and hold slack values.
+- WNS and TNS values.
+
+The summary values were checked against the raw timing reports for all 13 corners.
+**Outputs**
+<img width="959" height="530" alt="image" src="https://github.com/user-attachments/assets/93508a11-31ae-4121-94a8-2746b2bfbf96" />
+
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/9e43eec3-a2d4-4fc2-88fc-3eb9a1a1dfe9" />
+
+
+
+## 10. Conclusion
+
+In this step, I successfully completed reference Static Timing Analysis of the synthesized VSDBabySoC design across 13 PVT corners using OpenSTA.
+
+The analysis helped me understand the setup and hold timing behaviour of the design under different operating conditions. The worst setup slack was observed at `ss_n40C_1v28`, with a value of -83.9996 ns. All 13 corners showed positive hold slack.
+
+These results establish the reference timing baseline for the next step, where I will apply custom clock constraints and compare the timing results with this reference analysis.
+
+## 11. Generated Files
+
+The important files used and generated during this step are:
+
+| File / Directory | Purpose |
+|---|---|
+| `output/synth/vsdbabysoc.synth.v` | Synthesized Verilog netlist |
+| `vsdbabysoc_ref.sdc` | Reference timing constraints |
+| `run_ref_sta.sh` | Script to execute the 13-corner STA flow |
+| `reference_sta.tcl` | Reference STA TCL script |
+| `reports_ref/` | Directory containing corner-wise STA reports |
+| `reports_ref/ref_sta_summary.csv` | Summary of the reference STA results |
+
