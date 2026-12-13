@@ -129,26 +129,8 @@ The following signals are compared:
 
 | Signal | Pre-Synthesis | Post-Synthesis |
 |---|---|---|
-| RV_TO_DAC[9:0] | [Enter value] | [Enter value] |
-| OUT | [Enter value] | [Enter value] |
-
-### Checkpoint Waveforms
-
-![Pre-Synthesis Checkpoint](images/pre_synth_27_53us.png)
-
-*Figure 3: Pre-synthesis waveform at 27.53 µs.*
-
-![Post-Synthesis Checkpoint](images/post_synth_27_53us.png)
-
-*Figure 4: Post-synthesis waveform at 27.53 µs.*
-
-**Observation:**
-
-At the specified checkpoint, the digital output `RV_TO_DAC[9:0]` and the analog DAC output `OUT` are compared between the RTL and gate-level simulations.
-
-Matching values confirm that the synthesized design preserves the expected functionality at the selected checkpoint.
-
----
+| RV_TO_DAC[9:0] | 27530  | 088 |
+| OUT | 27530 | 088 |
 
 ## 6. Initial X Values and Reset Behavior
 
@@ -172,11 +154,13 @@ The initial X values are therefore associated with the initialization and reset 
 
 ### Initial Waveform Comparison
 
-![Pre-Synthesis Initial Waveform](images/pre_synth_startup.png)
+<img width="959" height="538" alt="task3presimu1 1" src="https://github.com/user-attachments/assets/4b9efe52-376c-4bca-b6ef-57cb1d893ea4" />
+
 
 *Figure 5: Initial pre-synthesis waveform showing unknown values and reset behavior.*
 
-![Post-Synthesis Initial Waveform](images/post_synth_startup.png)
+<img width="959" height="539" alt="task3postim1 1" src="https://github.com/user-attachments/assets/10620381-7717-4592-b299-944bde15ad47" />
+
 
 *Figure 6: Initial post-synthesis waveform showing unknown values and reset behavior.*
 
