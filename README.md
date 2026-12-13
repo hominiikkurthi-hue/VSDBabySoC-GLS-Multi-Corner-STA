@@ -345,3 +345,130 @@ The important files used and generated during this step are:
 | `reports_ref/` | Directory containing corner-wise STA reports |
 | `reports_ref/ref_sta_summary.csv` | Summary of the reference STA results |
 
+# Step 3: Manual STA Prediction
+
+## Objective
+
+The objective of this step is to manually predict the setup and hold slack before performing the custom-constrained Static Timing Analysis (STA).
+
+Using the reference STA results from Step 2, I calculated the expected timing slack after changing the clock period and adding setup and hold uncertainties.
+
+These calculations provide an expected result that can later be compared with the actual custom STA results in Step 4.
+
+## Clock Constraints and Uncertainty
+
+For this prediction, the following timing constraints are considered:
+
+| Parameter | Value |
+|---|---:|
+| Reference clock period | 10 ns |
+| Custom clock period | 8.75 ns |
+| Setup uncertainty | 0.20 ns |
+| Hold uncertainty | 0.05 ns |
+| Focus PVT corner | `ss_100C_1v40` |
+
+## Manual Prediction Formulas
+
+### 1. Setup Slack
+
+Reducing the clock period decreases the time available for data to reach the destination flip-flop. Setup uncertainty further reduces the available timing margin.
+
+**Formula:**
+
+Predicted Setup Slack = Reference Setup Slack − Clock Period Reduction − Setup Uncertainty
+
+Clock Period Reduction = Reference Clock Period − Custom Clock Period
+
+### 2. Hold Slack
+
+Hold uncertainty reduces the available hold timing margin.
+
+**Formula:**
+
+Predicted Hold Slack = Reference Hold Slack − Hold Uncertainty
+
+For this first-order prediction, the clock period reduction is not directly included in the same-edge hold calculation.
+
+## Prediction Calculations
+
+The selected focus corner is `ss_100C_1v40`.
+
+From the reference STA report:
+
+- Reference setup slack = -15.8080 ns
+- Reference hold slack = +0.9140 ns
+
+### Setup Slack Calculation
+
+Clock Period Reduction = 10 − 8.75
+
+= 1.25 ns
+
+Predicted Setup Slack = -15.8080 − 1.25 − 0.20
+
+= -15.8080 − 1.45
+
+= **-17.2580 ns**
+
+### Hold Slack Calculation
+
+Predicted Hold Slack = 0.9140 − 0.05
+
+= **+0.8640 ns**
+
+## Handwritten Prediction Calculations
+
+I performed the setup and hold slack calculations manually before running the custom STA analysis.
+
+**Image:** Add a photograph of your handwritten setup and hold calculations here.
+
+<img width="1404" height="1600" alt="WhatsApp Image 2026-12-13 at 10 22 27 PM" src="https://github.com/user-attachments/assets/552871e1-0a0f-4aa3-b7ef-7efc1f389860" />
+
+
+## Reference vs Predicted Setup Slack Across 13 PVT Corners
+
+Using the same first-order prediction method, I estimated the custom setup slack for all 13 PVT corners by subtracting 1.45 ns from each reference setup slack.
+
+| S.No | PVT Corner | Reference Setup Slack (ns) | Predicted Setup Slack (ns) |
+|---:|---|---:|---:|
+| 1 | `tt_025C_1v80` | -0.6006 | -2.0506 |
+| 2 | `ff_100C_1v65` | +0.8536 | -0.5964 |
+| 3 | `ff_100C_1v95` | +2.3544 | +0.9044 |
+| 4 | `ff_n40C_1v56` | -0.6071 | -2.0571 |
+| 5 | `ff_n40C_1v65` | +0.4706 | -0.9794 |
+| 6 | `ff_n40C_1v76` | +1.4009 | -0.0491 |
+| 7 | `ss_100C_1v40` | -15.8080 | -17.2580 |
+| 8 | `ss_100C_1v60` | -8.5235 | -9.9735 |
+| 9 | `ss_n40C_1v28` | -83.9996 | -85.4496 |
+| 10 | `ss_n40C_1v35` | -50.3618 | -51.8118 |
+| 11 | `ss_n40C_1v40` | -37.1827 | -38.6327 |
+| 12 | `ss_n40C_1v44` | -30.8468 | -32.2968 |
+| 13 | `ss_n40C_1v76` | -6.7292 | -8.1792 |
+
+## Reference vs Predicted Setup Slack Graph
+
+I sketched the expected setup-slack-versus-PVT-corner graph using the reference and predicted values.
+
+- X-axis: PVT corners.
+- Y-axis: Setup slack in ns.
+- Blue line: Reference setup slack.
+- Pink dashed line: Predicted setup slack.
+
+The predicted curve is expected to be 1.45 ns below the reference curve at each corner, assuming the same critical paths remain active.
+
+**Image:** Add your handwritten reference-versus-predicted graph here.
+
+`![Reference vs Predicted Setup Slack Graph](images/step3_setup_slack_graph.jpg)`
+
+## Observations
+
+- The worst reference setup slack is **-83.9996 ns** at `ss_n40C_1v28`.
+- The best reference setup slack is **+2.3544 ns** at `ff_100C_1v95`.
+- The reduction in clock period is 1.25 ns.
+- Setup uncertainty reduces the predicted setup slack by an additional 0.20 ns.
+- The total predicted setup slack reduction is 1.45 ns.
+- Hold uncertainty reduces the predicted hold slack by 0.05 ns.
+- At `ss_100C_1v40`, the predicted setup slack is **-17.2580 ns** and the predicted hold slack is **+0.8640 ns**.
+
+
+
