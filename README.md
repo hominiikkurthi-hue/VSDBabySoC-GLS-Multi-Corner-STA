@@ -676,6 +676,316 @@ This step demonstrates how clock period and clock uncertainty affect the timing 
 - `mine_sta_summary.csv` – Custom STA summary.
 - `plots/` – Reference-versus-custom comparison graphs.
 
+# Step 5 – Deep Dive: Setup and Hold Timing Analysis
+
+## Objective
+
+Perform a detailed timing-path analysis of the VSDBabySoC design at the `ss_100C_1v40` PVT corner using OpenSTA.
+
+The main objective is to identify the worst setup and hold paths, analyse the delay contribution of individual standard cells, calculate timing slack, and understand the timing behaviour of the synthesized design through hand-drawn path diagrams.
+
+---
+
+## 1. Analysis Configuration
+
+| Parameter | Value |
+|---|---|
+| Design | VSDBabySoC |
+| Timing Tool | OpenSTA |
+| PVT Corner | `ss_100C_1v40` |
+| Clock | `pll/CLK` |
+| Clock Period | 8.75 ns |
+| Setup Uncertainty | 0.20 ns |
+| Hold Uncertainty | 0.05 ns |
+| Timing Library | `sky130_fd_sc_hd__ss_100C_1v40.lib` |
+
+The synthesized netlist and custom timing constraints generated in Step 4 were used for this analysis.
+
+---
+
+## 2. OpenSTA Commands
+
+The following commands were used to extract the worst setup and hold timing paths.
+
+### Worst Setup Path – Maximum Delay
+
+```tcl
+report_checks -path_delay max -fields {slew cap input_pins fanout}
+```
+
+### Worst Hold Path – Minimum Delay
+
+```tcl
+report_checks -path_delay min -fields {slew cap input_pins fanout}
+```
+
+The maximum-delay report identifies the critical setup path, whereas the minimum-delay report identifies the critical hold path.
+
+---
+
+## 3. Worst Setup Path Analysis
+
+**Path Type:** Maximum Delay
+
+### Timing Path Details
+
+| Parameter | Value |
+|---|---|
+| Startpoint | `_10392_` |
+| Endpoint | `_10233_` |
+| Path Group | `clk` |
+| Data Arrival Time | 25.1932 ns |
+| Data Required Time | 7.9352 ns |
+| Setup Slack | -17.2580 ns |
+| Timing Status | VIOLATED |
+
+### Cell-by-Cell Delay Breakdown
+
+| Cell | Cell Type | Incremental Delay (ns) |
+|---|---|---:|
+| `_10392_` | D Flip-Flop (clock-to-Q) | 9.6698 |
+| `_8062_` | Inverter (`clkinv_1`) | 13.0010 |
+| `_9277_` | O21AI (`o21ai_0`) | 2.0356 |
+| `_9278_` | A21OI (`a21oi_1`) | 0.4758 |
+| **Total Cell Delay** | | **25.1822** |
+
+The reported data arrival time is 25.1932 ns. The remaining 0.0110 ns is due to interconnect net delays.
+
+### Setup Slack Calculation
+
+**1. Data Arrival Time**
+
+From the OpenSTA timing report:
+
+```text
+Data Arrival Time = 25.1932 ns
+```
+
+**2. Data Required Time**
+
+Formula:
+
+```text
+Required Time = Clock Period - Setup Uncertainty - Library Setup Time
+```
+
+Substituting the reported values:
+
+```text
+= 8.75 - 0.20 - 0.6148
+= 7.9352 ns
+```
+
+**3. Setup Slack**
+
+Formula:
+
+```text
+Setup Slack = Required Time - Arrival Time
+```
+
+Calculation:
+
+```text
+= 7.9352 - 25.1932
+= -17.2580 ns
+```
+
+**Final Setup Slack = -17.2580 ns**
+
+### Setup Path Observation
+
+The worst setup path starts at flip-flop `_10392_` and ends at flip-flop `_10233_`. The path passes through an inverter, an O21AI gate, and an A21OI gate.
+
+The inverter `_8062_` contributes the largest incremental cell delay of 13.0010 ns. The overall setup slack is negative, indicating a setup timing violation.
+
+### Setup Path – Terminal Output
+
+Insert the OpenSTA setup timing report screenshot here.
+
+<img width="950" height="539" alt="task3step51" src="https://github.com/user-attachments/assets/21d8ab09-0045-4b29-8a91-0c3b55b8eb0e" />
+
+
+### Setup Path – Hand-Drawn Diagram
+
+Draw the following path manually and mark the incremental delays.
+
+```text
+       Startpoint
+        _10392_
+       D Flip-Flop
+           |
+           | 9.6698 ns
+           v
+        _8062_
+        Inverter
+           |
+           | 13.0010 ns
+           v
+        _9277_
+         O21AI
+           |
+           | 2.0356 ns
+           v
+        _9278_
+         A21OI
+           |
+           | 0.4758 ns
+           v
+       Endpoint
+        _10233_
+       D Flip-Flop
+```
+
+**Total Data Arrival Time = 25.1932 ns**
+
+**Setup Slack = -17.2580 ns**
+
+![Hand drawn setup path](images/setup_path_handdrawn.jpg)
+
+---
+
+## 4. Worst Hold Path Analysis
+
+**Path Type:** Minimum Delay
+
+### Timing Path Details
+
+| Parameter | Value |
+|---|---|
+| Startpoint | `_9423_` |
+| Endpoint | `_10265_` |
+| Path Group | `clk` |
+| Data Arrival Time | 0.7580 ns |
+| Data Required Time | -0.1060 ns |
+| Hold Slack | +0.8640 ns |
+| Timing Status | MET |
+
+### Cell-by-Cell Delay Breakdown
+
+| Path Element | Description | Incremental Delay (ns) |
+|---|---|---:|
+| `_9423_` | D Flip-Flop (clock-to-Q) | 0.7548 |
+| Direct Net | Interconnect Delay | 0.0032 |
+| **Total** | **Data Arrival Time** | **0.7580** |
+
+The reported hold path has a direct connection between the source flip-flop and destination flip-flop. There are no intermediate combinational logic gates.
+
+### Hold Slack Calculation
+
+**1. Data Arrival Time**
+
+```text
+Data Arrival Time = Clock-to-Q Delay + Net Delay
+```
+
+Calculation:
+
+```text
+= 0.7548 + 0.0032
+= 0.7580 ns
+```
+
+**2. Data Required Time**
+
+Formula:
+
+```text
+Required Time = Hold Uncertainty - Library Hold Time
+```
+
+Calculation:
+
+```text
+= 0.0500 - 0.1560
+= -0.1060 ns
+```
+
+**3. Hold Slack**
+
+Formula:
+
+```text
+Hold Slack = Arrival Time - Required Time
+```
+
+Calculation:
+
+```text
+= 0.7580 - (-0.1060)
+= +0.8640 ns
+```
+
+**Final Hold Slack = +0.8640 ns**
+
+### Hold Path Observation
+
+The worst hold path starts at flip-flop `_9423_` and ends at flip-flop `_10265_`. The path contains only a direct interconnect between the two flip-flops, without any intermediate combinational logic gates.
+
+The positive hold slack of +0.8640 ns indicates that the hold timing requirement is satisfied.
+
+### Hold Path – Terminal Output
+
+Insert the OpenSTA hold timing report screenshot here.
+
+<img width="959" height="536" alt="image" src="https://github.com/user-attachments/assets/2d94b35d-0899-4465-93d3-0df3b600d957" />
+
+
+### Hold Path – Hand-Drawn Diagram
+
+Draw the following path manually and mark the delays.
+
+```text
+       Startpoint
+        _9423_
+       D Flip-Flop
+           |
+           | 0.7548 ns
+           v
+       Direct Net
+           |
+           | 0.0032 ns
+           v
+       Endpoint
+        _10265_
+       D Flip-Flop
+```
+
+**Total Data Arrival Time = 0.7580 ns**
+
+**Hold Slack = +0.8640 ns**
+
+![Hand drawn hold path](images/hold_path_handdrawn.jpg)
+
+---
+
+## 5. Final Comparison
+
+| Parameter | Worst Setup Path | Worst Hold Path |
+|---|---:|---:|
+| Path Type | Maximum Delay | Minimum Delay |
+| Startpoint | `_10392_` | `_9423_` |
+| Endpoint | `_10233_` | `_10265_` |
+| Data Arrival | 25.1932 ns | 0.7580 ns |
+| Data Required | 7.9352 ns | -0.1060 ns |
+| Slack | -17.2580 ns | +0.8640 ns |
+| Timing Status | VIOLATED | MET |
+
+---
+
+## 6. Conclusion
+
+A detailed setup and hold timing analysis was performed on the VSDBabySoC design at the `ss_100C_1v40` PVT corner using OpenSTA.
+
+The maximum-delay analysis identified the worst setup path between flip-flops `_10392_` and `_10233_`. The path contains an inverter, an O21AI gate, and an A21OI gate. The setup slack is -17.2580 ns, indicating a setup timing violation. The inverter contributes the largest incremental cell delay in the identified path.
+
+The minimum-delay analysis identified the worst hold path between flip-flops `_9423_` and `_10265_`. This path has no intermediate combinational gates and achieves a positive hold slack of +0.8640 ns, indicating that the hold timing requirement is satisfied.
+
+This exercise helped in understanding the difference between setup and hold analysis, the effect of cell and interconnect delays, and the importance of timing constraints in digital VLSI design.
+
+---
+
+
 
 
 
