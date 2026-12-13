@@ -563,8 +563,7 @@ The following tables compare the reference STA results without clock uncertainty
 | 13 | `ss_n40C_1v76` | -6.7292 | -8.1792 |
 
 **Graph 1: Worst Setup Slack vs PVT Corner**
-
-<img width="2980" height="1378" alt="worst_setup_slack_vs_pvt_corner (1)" src="https://github.com/user-attachments/assets/0b9af407-f93a-4ee6-b57b-3809b09684f0" />
+<img width="1600" height="792" alt="image" src="https://github.com/user-attachments/assets/83132b72-7623-4af6-84b3-8a265e00c82f" />
 
 
 ### 5.2 Worst Hold Slack vs PVT Corner
@@ -587,8 +586,7 @@ The following tables compare the reference STA results without clock uncertainty
 
 **Graph 2: Worst Hold Slack vs PVT Corner**
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/039e64a2-d84c-44a6-8fb6-72df921816f7" />
-
+<img width="1890" height="936" alt="image" src="https://github.com/user-attachments/assets/a65e4242-4d38-47dd-8b36-7d8dd619de12" />
 
 
 ### 5.3 Worst Negative Slack (WNS) vs PVT Corner
@@ -611,7 +609,8 @@ The following tables compare the reference STA results without clock uncertainty
 
 **Graph 3: WNS vs PVT Corner**
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/526ead6c-6970-4594-ad87-ef8abf78d83e" />
+<img width="1600" height="792" alt="image" src="https://github.com/user-attachments/assets/430297b0-449b-4ff4-84c2-8ee01ec392e0" />
+
 
 
 ### 5.4 Total Negative Slack (TNS) vs PVT Corner
@@ -634,7 +633,8 @@ The following tables compare the reference STA results without clock uncertainty
 
 **Graph 4: TNS vs PVT Corner**
 
-<img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/e535c0ce-f00d-4f99-b528-586aaa02dc4c" />
+<img width="1600" height="792" alt="image" src="https://github.com/user-attachments/assets/2c253ee8-7e2f-45c2-8001-5d1deb321f00" />
+
 
 
 ## 6. Graphical Comparison
