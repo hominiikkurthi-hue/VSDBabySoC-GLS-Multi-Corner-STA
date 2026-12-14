@@ -1,0 +1,9 @@
+read_liberty -lib src/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty -lib src/lib/avsdpll.lib
+read_liberty -lib src/lib/avsddac.lib
+read_verilog output/synth/vsdbabysoc.synth.v
+hierarchy -top vsdbabysoc
+splitnets
+opt_clean -purge
+rename -enumerate
+write_verilog -noattr -noexpr -nohex -nodec output/synth/vsdbabysoc.synth.v

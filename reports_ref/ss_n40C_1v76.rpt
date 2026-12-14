@@ -1,0 +1,69 @@
+Warning: /home/homin/open_pdks/sources/sky130_fd_sc_hd/timing/sky130_fd_sc_hd__ss_n40C_1v76.lib, line 31 default_operating_condition ss_n40C_1v76 not found.
+@@setup
+Startpoint: _10277_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _10321_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _10277_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.0047    0.0478    0.4277    0.4277 v _10277_/Q (sky130_fd_sc_hd__dfxtp_1)
+             0.0481    0.0028    0.4305 v _4607_/A (sky130_fd_sc_hd__nor4_1)
+   0.0931    5.9658    4.8418    5.2723 ^ _4607_/Y (sky130_fd_sc_hd__nor4_1)
+             5.9658    0.0017    5.2740 ^ _4821_/A3 (sky130_fd_sc_hd__a31oi_1)
+   0.0076    0.6714    1.5688    6.8428 v _4821_/Y (sky130_fd_sc_hd__a31oi_1)
+             0.6714    0.0028    6.8456 v _6259_/D (sky130_fd_sc_hd__nor4_1)
+   0.1407    8.9636    7.2521   14.0977 ^ _6259_/Y (sky130_fd_sc_hd__nor4_1)
+             8.9636    0.0012   14.0989 ^ _6286_/A1 (sky130_fd_sc_hd__o21ai_0)
+   0.0018    0.7810    1.9927   16.0916 v _6286_/Y (sky130_fd_sc_hd__o21ai_0)
+             0.7810    0.0032   16.0948 v _10321_/D (sky130_fd_sc_hd__dfxtp_1)
+                                16.0948   data arrival time
+
+             0.0000   10.0000   10.0000   clock clk (rise edge)
+                       0.0000   10.0000   clock network delay (ideal)
+                       0.0000   10.0000   clock reconvergence pessimism
+                                10.0000 ^ _10321_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                      -0.6344    9.3656   library setup time
+                                 9.3656   data required time
+-------------------------------------------------------------------------------
+                                 9.3656   data required time
+                               -16.0948   data arrival time
+-------------------------------------------------------------------------------
+                                -6.7292   slack (VIOLATED)
+
+
+@@hold
+Startpoint: _9423_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _10265_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _9423_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.0018    0.0304    0.4114    0.4114 v _9423_/Q (sky130_fd_sc_hd__dfxtp_1)
+             0.0309    0.0032    0.4146 v _10265_/D (sky130_fd_sc_hd__dfxtp_1)
+                                 0.4146   data arrival time
+
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.0000    0.0000   clock reconvergence pessimism
+                                 0.0000 ^ _10265_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                      -0.0957   -0.0957   library hold time
+                                -0.0957   data required time
+-------------------------------------------------------------------------------
+                                -0.0957   data required time
+                                -0.4146   data arrival time
+-------------------------------------------------------------------------------
+                                 0.5104   slack (MET)
+
+
+@@wns
+wns -6.7292
+@@tns
+tns -3480.9878
