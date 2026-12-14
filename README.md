@@ -1031,24 +1031,17 @@ Therefore, CTS can affect both setup and hold timing. Proper clock tree design i
 
 <img width="1600" height="1190" alt="WhatsApp Image 2026-12-14 at 12 28 50 PM" src="https://github.com/user-attachments/assets/6d8367a5-7370-4921-95d1-82a093b0235c" />
 
-
-### 5. Conclusion
-
-Positive clock skew, where the capture clock arrives later, improves setup timing but hurts hold timing. Negative clock skew, where the capture clock arrives earlier, hurts setup timing but improves hold timing.
-
-Thus, clock skew must be carefully controlled during CTS to satisfy both setup and hold timing requirements.
-
 ---
 
-## STEP 6 – Waveform Analysis
+##  5. Waveform Analysis
 
-### 1. Waveform Screenshot
+### 5.1 Waveform Screenshot
 
 The following waveform represents the clock and signal behavior observed during the simulation. It is included as supporting evidence for the timing analysis.
 
 <img width="1600" height="1308" alt="STEP 6 – Waveform Analysis" src="https://github.com/user-attachments/assets/1624134c-7758-4825-a238-10cbf60d99e5" />
 
-### 2. Waveform Observation
+### 5.2 Waveform Observation
 
 - The waveform provides a visual representation of the simulated signal transitions.
 - Before CTS, the clock is considered ideal, with zero clock skew.
@@ -1056,7 +1049,7 @@ The following waveform represents the clock and signal behavior observed during 
 - Positive skew occurs when the capture clock arrives later than the launch clock.
 - Negative skew occurs when the capture clock arrives earlier than the launch clock.
 
-### 3. Timing Analysis
+### 5.3 Timing Analysis
 
 Clock skew has opposite effects on setup and hold timing:
 
@@ -1065,7 +1058,7 @@ Clock skew has opposite effects on setup and hold timing:
 | Positive Skew | Improves | Worsens |
 | Negative Skew | Worsens | Improves |
 
-### 4. Impact of Clock Skew on Setup and Hold Timing
+### 5.4 Impact of Clock Skew on Setup and Hold Timing
 
 Clock skew is an important factor in determining the timing reliability of a digital circuit. Positive skew provides additional setup time but reduces the hold margin, whereas negative skew reduces setup time but improves the hold margin. Therefore, careful clock tree design and skew management during CTS are essential to achieve setup and hold timing closure and ensure reliable circuit operation.
 
