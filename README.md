@@ -115,7 +115,8 @@ The waveform is opened using GTKWave to observe the clock, reset, digital output
 
 ### Pre-Synthesis Waveform
 
-<img width="959" height="539" alt="task3presim1" src="https://github.com/user-attachments/assets/f33da88c-f3bb-49f7-95f4-b232cd8f4e1d" />
+<img width="959" height="533" alt="task3pres1" src="https://github.com/user-attachments/assets/2b06d2ca-f420-4b16-99f8-2f2597d994e4" />
+
 
 
 *Figure 1: Pre-synthesis RTL simulation waveform showing CLK, reset, RV_TO_DAC and OUT.*
@@ -179,7 +180,8 @@ The waveform is opened in GTKWave to observe the behavior of the synthesized des
 
 ### Post-Synthesis Waveform
 
-<img width="955" height="538" alt="task3postsimul" src="https://github.com/user-attachments/assets/57df6ab1-74cd-4aab-8af4-a8666261c197" />
+<img width="959" height="538" alt="task3posts1" src="https://github.com/user-attachments/assets/f23a1a45-1bd2-467e-b831-00a5a1199e93" />
+
 
 *Figure 2: Post-synthesis gate-level simulation waveform showing CLK, reset, RV_TO_DAC and OUT.*
 
