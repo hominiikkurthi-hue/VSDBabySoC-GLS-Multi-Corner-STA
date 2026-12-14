@@ -81,6 +81,7 @@ The PLL and DAC are treated as analog macro models and are not synthesized as or
 The generated netlist is used for post-synthesis simulation.
 
 **Pre-Synthesis RTL Simulation Waveform of VSDBabySoC Using GTKWave**
+
 <img width="959" height="530" alt="task3presynthesis" src="https://github.com/user-attachments/assets/b78acb51-05c5-4f50-b97c-fe4a30ff89cf" />
 
 
@@ -212,7 +213,7 @@ The synthesized VSDBabySoC netlist was used as the input for timing analysis.
 
 For the reference analysis, I used a clock period of 10 ns at the PLL clock output.
 
-The SDC file is named `vsdbabysoc_ref.sdc`.
+The SDC file is named `sdc/ref.sdc`.
 
 The timing constraint used is:
 
@@ -343,9 +344,9 @@ The important files used and generated during this step are:
 | File / Directory | Purpose |
 |---|---|
 | `output/synth/vsdbabysoc.synth.v` | Synthesized Verilog netlist |
-| `vsdbabysoc_ref.sdc` | Reference timing constraints |
+| `sdc/ref.sdc` | Reference timing constraints |
 | `run_ref_sta.sh` | Script to execute the 13-corner STA flow |
-| `reference_sta.tcl` | Reference STA TCL script |
+| `reports_ref/run.tcl` | Reference STA TCL script |
 | `reports_ref/` | Directory containing corner-wise STA reports |
 | `reports_ref/ref_sta_summary.csv` | Summary of the reference STA results |
 
@@ -424,8 +425,6 @@ Predicted Hold Slack = 0.9140 − 0.05
 
 I performed the setup and hold slack calculations manually before running the custom STA analysis.
 
-**Image:** Add a photograph of your handwritten setup and hold calculations here.
-
 <img width="1404" height="1600" alt="WhatsApp Image 2026-12-13 at 10 22 27 PM" src="https://github.com/user-attachments/assets/552871e1-0a0f-4aa3-b7ef-7efc1f389860" />
 
 
@@ -459,8 +458,6 @@ I sketched the expected setup-slack-versus-PVT-corner graph using the reference 
 - Pink dashed line: Predicted setup slack.
 
 The predicted curve is expected to be 1.45 ns below the reference curve at each corner, assuming the same critical paths remain active.
-
-**Image:** Add your handwritten reference-versus-predicted graph here.
 
 <img width="1599" height="849" alt="WhatsApp Image 2026-12-14 at 12 49 33 PM" src="https://github.com/user-attachments/assets/2e7af72c-eada-421a-86fb-bc38ddf0cdc9" />
 
@@ -810,8 +807,6 @@ The inverter `_8062_` contributes the largest incremental cell delay of 13.0010 
 
 
 ### Setup Path – Hand-Drawn Diagram
-
-Draw the following path manually and mark the incremental delays.
 
 ```text
        Startpoint
