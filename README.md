@@ -956,6 +956,8 @@ Draw the following path manually and mark the delays.
 
 **Hold Slack = +0.8640 ns**
 
+<img width="1128" height="1600" alt="WhatsApp Image 2026-12-14 at 12 23 58 PM" src="https://github.com/user-attachments/assets/c2f6af73-e48f-4be7-bc70-4f3c928aa8cf" />
+
 
 
 
@@ -1035,6 +1037,9 @@ Before CTS, the clock is ideal and has zero skew. After CTS, clock buffers are i
 
 Therefore, CTS can affect both setup and hold timing. Proper clock tree design is necessary to maintain timing requirements.
 
+<img width="1600" height="1190" alt="WhatsApp Image 2026-12-14 at 12 28 50 PM" src="https://github.com/user-attachments/assets/6d8367a5-7370-4921-95d1-82a093b0235c" />
+
+
 ### 5. Conclusion
 
 Positive clock skew, where the capture clock arrives later, improves setup timing but hurts hold timing. Negative clock skew, where the capture clock arrives earlier, hurts setup timing but improves hold timing.
@@ -1043,26 +1048,35 @@ Thus, clock skew must be carefully controlled during CTS to satisfy both setup a
 
 ---
 
-## STEP 6 – Waveform
+## STEP 6 – Waveform Analysis
 
-### Waveform Screenshot
+### 1. Waveform Screenshot
 
-The following section shows the waveform screenshot used to document the clock and timing analysis.
+The following waveform represents the clock and signal behavior observed during the simulation. It is included as supporting evidence for the timing analysis.
 
-**Insert your waveform screenshot below:**
+<img width="1600" height="1308" alt="STEP 6 – Waveform Analysis" src="https://github.com/user-attachments/assets/1624134c-7758-4825-a238-10cbf60d99e5" />
 
-![Step 6 Clock Skew Waveform](images/step6_clock_skew_waveform.png)
+### 2. Waveform Observation
 
-> Replace the image path above with the actual path of your waveform screenshot in your GitHub repository.
+- The waveform provides a visual representation of the simulated signal transitions.
+- Before CTS, the clock is considered ideal, with zero clock skew.
+- After CTS, differences in clock arrival times between launch and capture flip-flops can introduce clock skew.
+- Positive skew occurs when the capture clock arrives later than the launch clock.
+- Negative skew occurs when the capture clock arrives earlier than the launch clock.
 
-### Waveform Observation
+### 3. Timing Analysis
 
-- The waveform is included as a visual reference for the clock signal and timing analysis.
-- Positive skew means the capture clock arrives later than the launch clock.
-- Negative skew means the capture clock arrives earlier than the launch clock.
-- Clock skew affects setup and hold timing in opposite ways.
+Clock skew has opposite effects on setup and hold timing:
 
-**Final Observation:** Positive skew is harmful to hold timing, while negative skew is harmful to setup timing.
+| Clock Skew | Setup Timing | Hold Timing |
+|---|---|---|
+| Positive Skew | Improves | Worsens |
+| Negative Skew | Worsens | Improves |
+
+### 4. Conclusion
+
+Clock skew is an important factor in determining the timing reliability of a digital circuit. Positive skew provides additional setup time but reduces the hold margin, whereas negative skew reduces setup time but improves the hold margin. Therefore, careful clock tree design and skew management during CTS are essential to achieve setup and hold timing closure and ensure reliable circuit operation.
+
 
 
 
