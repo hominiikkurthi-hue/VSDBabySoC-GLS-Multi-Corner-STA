@@ -19,9 +19,9 @@ read_verilog output/synth/vsdbabysoc.synth.v
 link_design vsdbabysoc
 read_sdc sdc/mine.sdc
 puts "@@setup"
-report_checks -path_delay max -fields {slew cap input_pins fanout} -digits 4
+report_checks -path_delay max -fields {slew cap input_pins nets fanout} -digits 4
 puts "@@hold"
-report_checks -path_delay min -fields {slew cap input_pins fanout} -digits 4
+report_checks -path_delay min -fields {slew cap input_pins nets fanout} -digits 4
 puts "@@wns"
 report_wns -digits 4
 puts "@@tns"
