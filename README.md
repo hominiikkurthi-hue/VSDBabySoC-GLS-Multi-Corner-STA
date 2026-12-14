@@ -985,7 +985,82 @@ This exercise helped in understanding the difference between setup and hold anal
 
 ---
 
+## STEP 6 – THINK & ANSWER: Effect of Clock Skew on Setup and Hold Timing
 
+### 1. Objective
+
+To understand how clock skew introduced during Clock Tree Synthesis (CTS) affects setup and hold timing.
+
+### 2. Theory
+
+Before Clock Tree Synthesis (CTS), the clock is considered ideal, with zero clock skew. After CTS, clock buffers are inserted into the clock distribution network to distribute the clock signal to different flip-flops.
+
+Due to differences in clock path delays, the clock may reach the launch and capture flip-flops at different times. This difference is called **Clock Skew**.
+
+**Clock Skew = Capture Clock Arrival Time − Launch Clock Arrival Time**
+
+There are three types of clock skew:
+
+**1. Positive Skew (Capture Clock Arrives Later)**
+
+When the capture clock arrives later than the launch clock, more time is available for data to reach the capture flip-flop.
+
+- Setup timing improves.
+- Hold timing becomes worse.
+
+**2. Negative Skew (Capture Clock Arrives Earlier)**
+
+When the capture clock arrives earlier than the launch clock, less time is available for data propagation.
+
+- Setup timing becomes worse.
+- Hold timing improves.
+
+**3. Zero Skew**
+
+When both launch and capture clocks arrive at the same time, there is no clock skew effect on setup and hold timing.
+
+### 3. Effect of Clock Skew on Setup and Hold
+
+| Clock Condition | Setup Timing | Hold Timing |
+|---|---|---|
+| Positive Skew | Improves | Becomes worse |
+| Negative Skew | Becomes worse | Improves |
+| Zero Skew | No skew effect | No skew effect |
+
+### 4. Effect of CTS
+
+Before CTS, the clock is ideal and has zero skew. After CTS, clock buffers are inserted, which introduce clock arrival differences between flip-flops.
+
+Therefore, CTS can affect both setup and hold timing. Proper clock tree design is necessary to maintain timing requirements.
+
+### 5. Conclusion
+
+Positive clock skew, where the capture clock arrives later, improves setup timing but hurts hold timing. Negative clock skew, where the capture clock arrives earlier, hurts setup timing but improves hold timing.
+
+Thus, clock skew must be carefully controlled during CTS to satisfy both setup and hold timing requirements.
+
+---
+
+## STEP 6 – Waveform
+
+### Waveform Screenshot
+
+The following section shows the waveform screenshot used to document the clock and timing analysis.
+
+**Insert your waveform screenshot below:**
+
+![Step 6 Clock Skew Waveform](images/step6_clock_skew_waveform.png)
+
+> Replace the image path above with the actual path of your waveform screenshot in your GitHub repository.
+
+### Waveform Observation
+
+- The waveform is included as a visual reference for the clock signal and timing analysis.
+- Positive skew means the capture clock arrives later than the launch clock.
+- Negative skew means the capture clock arrives earlier than the launch clock.
+- Clock skew affects setup and hold timing in opposite ways.
+
+**Final Observation:** Positive skew is harmful to hold timing, while negative skew is harmful to setup timing.
 
 
 
