@@ -16,24 +16,22 @@ The project also involves manual STA predictions, detailed timing-path analysis,
 - [VSDBabySoC Reference Repository](https://github.com/manili/VSDBabySoC)
 
 ---
-
 ## Task Configuration
 
-| **Parameter** | **Value** |
-|---|---|
-| Clock Source | `pll/CLK` |
-| Clock Period | `10.00 ns` |
-| Setup Clock Uncertainty | `0.10 ns` |
-| Hold Clock Uncertainty | `0.08 ns` |
-| Focus PVT Corner | `ff_n40C_1v56` |
-| GLS Checkpoint | `53.64 µs` |
-| Synthesis Library | `sky130_fd_sc_hd__tt_025C_1v80` |
-| Synthesis Tool | Yosys |
-| Simulation Tool | Icarus Verilog |
-| Waveform Viewer | GTKWave |
-| Timing Analysis Tool | OpenSTA |
+| **Parameter**           | **Value**                       |
+| ----------------------- | ------------------------------- |
+| Clock Source            | `pll/CLK`                       |
+| Clock Period            | `8.75 ns`                       |
+| Setup Clock Uncertainty | `0.20 ns`                       |
+| Hold Clock Uncertainty  | `0.05 ns`                       |
+| Focus PVT Corner        | `ss_100C_1v40`                  |
+| GLS Checkpoint          | `27.53 µs`                      |
+| Synthesis Library       | `sky130_fd_sc_hd__tt_025C_1v80` |
+| Synthesis Tool          | Yosys                           |
+| Simulation Tool         | Icarus Verilog                  |
+| Waveform Viewer         | GTKWave                         |
+| Timing Analysis Tool    | OpenSTA                         |
 
----
 
 ## Objectives
 
