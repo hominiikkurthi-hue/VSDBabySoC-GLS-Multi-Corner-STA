@@ -806,8 +806,6 @@ The inverter `_8062_` contributes the largest incremental cell delay of 13.0010 
 
 ### Setup Path – Terminal Output
 
-Insert the OpenSTA setup timing report screenshot here.
-
 <img width="950" height="539" alt="task3step51" src="https://github.com/user-attachments/assets/21d8ab09-0045-4b29-8a91-0c3b55b8eb0e" />
 
 
@@ -897,13 +895,13 @@ Calculation:
 Formula:
 
 ```text
-Required Time = Hold Uncertainty - Library Hold Time
+Required Time = Hold Uncertainty + Library Hold Time
 ```
 
 Calculation:
 
 ```text
-= 0.0500 - 0.1560
+= 0.0500 + (-0.1560)
 = -0.1060 ns
 ```
 
@@ -932,14 +930,10 @@ The positive hold slack of +0.8640 ns indicates that the hold timing requirement
 
 ### Hold Path – Terminal Output
 
-Insert the OpenSTA hold timing report screenshot here.
-
 <img width="959" height="536" alt="image" src="https://github.com/user-attachments/assets/2d94b35d-0899-4465-93d3-0df3b600d957" />
 
 
 ### Hold Path – Hand-Drawn Diagram
-
-Draw the following path manually and mark the delays.
 
 ```text
        Startpoint
@@ -962,8 +956,6 @@ Draw the following path manually and mark the delays.
 **Hold Slack = +0.8640 ns**
 
 <img width="1128" height="1600" alt="WhatsApp Image 2026-12-14 at 12 23 58 PM" src="https://github.com/user-attachments/assets/c2f6af73-e48f-4be7-bc70-4f3c928aa8cf" />
-
-
 
 
 ---
@@ -1078,10 +1070,21 @@ Clock skew has opposite effects on setup and hold timing:
 | Positive Skew | Improves | Worsens |
 | Negative Skew | Worsens | Improves |
 
-### 4. Conclusion
+### 4. Impact of Clock Skew on Setup and Hold Timing
 
 Clock skew is an important factor in determining the timing reliability of a digital circuit. Positive skew provides additional setup time but reduces the hold margin, whereas negative skew reduces setup time but improves the hold margin. Therefore, careful clock tree design and skew management during CTS are essential to achieve setup and hold timing closure and ensure reliable circuit operation.
 
+## Overall Conclusion
+
+The VSDBabySoC design was successfully evaluated through Pre-Synthesis RTL Simulation, Post-Synthesis Gate-Level Simulation (GLS), and Multi-Corner Static Timing Analysis (STA) using the Sky130 HD standard-cell library.
+
+The pre-synthesis and post-synthesis simulations produced the same `RV_TO_DAC` value (`0x088`, decimal 136) at the selected checkpoint of 27.53 µs, confirming that the digital functionality was preserved after synthesis.
+
+Multi-Corner STA was performed across 13 PVT corners using OpenSTA. The worst setup slack was **-85.4496 ns at `ss_n40C_1v28`**, while the minimum hold slack was **+0.1507 ns at `ff_100C_1v95`**. All reported hold slack values were positive.
+
+The results demonstrate how process, voltage, and temperature variations affect circuit timing. The theoretical timing calculation provided an initial estimate, while GLS and OpenSTA reports helped verify functionality and evaluate actual setup and hold timing.
+
+Overall, this work provided practical experience in RTL simulation, logic synthesis, gate-level verification, multi-corner timing analysis, and interpreting timing reports in a VLSI design flow.
 
 
 
