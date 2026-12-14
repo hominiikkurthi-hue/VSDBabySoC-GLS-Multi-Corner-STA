@@ -841,7 +841,8 @@ Draw the following path manually and mark the incremental delays.
 
 **Setup Slack = -17.2580 ns**
 
-![Hand drawn setup path](images/setup_path_handdrawn.jpg)
+<img width="2171" height="3783" alt="DocScanner 14 Dec 2026 10-59 am_1" src="https://github.com/user-attachments/assets/be418999-3efd-4dac-8d44-0c088f45733e" />
+
 
 ---
 
@@ -955,7 +956,8 @@ Draw the following path manually and mark the delays.
 
 **Hold Slack = +0.8640 ns**
 
-![Hand drawn hold path](images/hold_path_handdrawn.jpg)
+<img width="2861" height="3156" alt="DocScanner 14 Dec 2026 11-00 am" src="https://github.com/user-attachments/assets/87eb8cd1-3510-46b9-9bb6-7e736ba06450" />
+
 
 ---
 
