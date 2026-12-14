@@ -131,10 +131,11 @@ The following signals are compared:
 
 ### Comparison Results
 
-| Signal | Pre-Synthesis | Post-Synthesis |
-|---|---|---|
-| RV_TO_DAC[9:0] | 27530  | 27530 |
-| OUT | 088 | 088 |
+Parameter	Pre-Synthesis RTL	Post-Synthesis GLS
+Simulation Time	27,530 ns	27,530 ns
+Reset (reset)	0	0
+RV_TO_DAC[9:0]	088	088
+RV_TO_DAC (Decimal)	136	136
 
 ## 6. Initial X Values and Reset Behavior
 
