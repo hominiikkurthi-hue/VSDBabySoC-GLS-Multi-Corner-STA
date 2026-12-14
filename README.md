@@ -1,9 +1,90 @@
 # VSDBabySoC-GLS-Multi-Corner-STA
-**Project Overview**
 
-This project focuses on Gate-Level Simulation (GLS) and Multi-Corner Static Timing Analysis (STA) of the VSDBabySoC design using Yosys and OpenSTA.
+Project Overview
 
-The main objective is to verify the functional correctness of the synthesized design, analyze timing across multiple PVT corners, compare reference and customized timing constraints, and study setup and hold timing behavior.
+This task focuses on performing Gate-Level Simulation (GLS) and Multi-Corner Static Timing Analysis (STA) on the VSDBabySoC design using open-source VLSI tools.
+
+The objective is to verify the functional equivalence between pre-synthesis RTL simulation and post-synthesis Gate-Level Simulation, analyse timing behaviour across 13 PVT corners, and understand the impact of clock period and clock uncertainty on setup and hold timing.
+
+The project also includes manual STA predictions, detailed timing-path analysis, graphical comparison of timing results, and an understanding of clock skew effects after Clock Tree Synthesis (CTS).
+
+Reference Links
+
+OpenSTA – Static Timing Analysis Tool
+
+Graph Script Reference – Day 19
+
+VSDBabySoC Reference Repository
+
+Task Configuration
+
+The following parameters are used for this implementation.
+
+Parameter
+
+Value
+
+Clock Source
+
+pll/CLK
+
+Clock Period
+
+10.00 ns
+
+Setup Clock Uncertainty
+
+0.10 ns
+
+Hold Clock Uncertainty
+
+0.08 ns
+
+Focus PVT Corner
+
+ff_n40C_1v56
+
+GLS Checkpoint
+
+53.64 µs
+
+Synthesis Library
+
+sky130_fd_sc_hd__tt_025C_1v80
+
+Synthesis Tool
+
+Yosys
+
+Simulation Tool
+
+Icarus Verilog
+
+Waveform Viewer
+
+GTKWave
+
+Timing Analysis Tool
+
+OpenSTA
+
+Objectives
+
+Perform pre-synthesis RTL simulation and post-synthesis Gate-Level Simulation using Icarus Verilog.
+
+Verify that RV_TO_DAC and OUT produce matching values at the selected GLS checkpoint.
+
+Perform reference STA across all 13 PVT corners using OpenSTA.
+
+Calculate setup and hold slack predictions manually before running custom STA.
+
+Perform custom STA using the specified clock period and clock uncertainties.
+
+Generate four graphs comparing reference and custom STA results.
+
+Analyse the worst setup and hold timing paths at the selected PVT corner.
+
+Understand the impact of clock skew on setup and hold timing after CTS.
 
 # STEP 1: Gate-Level Simulation (GLS) – Pre-Synthesis vs Post-Synthesis
 
