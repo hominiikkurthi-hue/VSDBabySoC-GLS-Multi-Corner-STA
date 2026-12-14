@@ -458,7 +458,8 @@ The predicted curve is expected to be 1.45 ns below the reference curve at each 
 
 **Image:** Add your handwritten reference-versus-predicted graph here.
 
-`![Reference vs Predicted Setup Slack Graph](images/step3_setup_slack_graph.jpg)`
+<img width="1599" height="849" alt="WhatsApp Image 2026-12-14 at 12 49 33 PM" src="https://github.com/user-attachments/assets/2e7af72c-eada-421a-86fb-bc38ddf0cdc9" />
+
 
 ## Observations
 
