@@ -1,6 +1,4 @@
 # VSDBabySoC-GLS-Multi-Corner-STA
-# BabySoC GLS + Multi-Corner STA using OpenSTA
-
 ## Project Overview
 
 This project focuses on performing Gate-Level Simulation (GLS) and Multi-Corner Static Timing Analysis (STA) on the VSDBabySoC design using open-source VLSI tools.
@@ -56,7 +54,8 @@ The following hand-drawn block diagram illustrates the complete workflow followe
 
 ### Hand-Drawn Block Diagram
 
-![BabySoC GLS and STA Flow](images/block_diagram.jpg)
+<img width="1294" height="1600" alt="WhatsApp Image 2026-12-14 at 5 04 47 PM" src="https://github.com/user-attachments/assets/e07d2252-4a20-43e7-aa26-7dca6aceb94f" />
+
 
 *Figure 1: Hand-drawn block diagram representing the complete GLS and Multi-Corner STA workflow.*
 
