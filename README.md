@@ -204,6 +204,7 @@ Both waveforms are opened in GTKWave and compared using the same simulation chec
 | Reset (`reset`) | 0 | 0 |
 | `RV_TO_DAC[9:0]` (Hex) | `088` | `088` |
 | `RV_TO_DAC` (Decimal) | 136 | 136 |
+|  Analog OUT | 0.1329423264907136 V | 0.1329423264907136 V |
 
 ### Observation
 
