@@ -956,7 +956,7 @@ Draw the following path manually and mark the delays.
 
 **Hold Slack = +0.8640 ns**
 
-<img width="2861" height="3156" alt="DocScanner 14 Dec 2026 11-00 am" src="https://github.com/user-attachments/assets/87eb8cd1-3510-46b9-9bb6-7e736ba06450" />
+
 
 
 ---
