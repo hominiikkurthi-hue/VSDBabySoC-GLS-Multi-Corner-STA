@@ -117,9 +117,7 @@ The waveform is opened using GTKWave to observe the clock, reset, digital output
 
 <img width="959" height="533" alt="task3pres1" src="https://github.com/user-attachments/assets/2b06d2ca-f420-4b16-99f8-2f2597d994e4" />
 
-
-
-*Figure 1: Pre-synthesis RTL simulation waveform showing CLK, reset, RV_TO_DAC and OUT.*
+*Figure 2: Pre-synthesis RTL simulation waveform showing CLK, reset, RV_TO_DAC and OUT.*
 
 ---
 
@@ -183,8 +181,7 @@ The waveform is opened in GTKWave to observe the behavior of the synthesized des
 <img width="959" height="538" alt="task3posts1" src="https://github.com/user-attachments/assets/f23a1a45-1bd2-467e-b831-00a5a1199e93" />
 
 
-*Figure 2: Post-synthesis gate-level simulation waveform showing CLK, reset, RV_TO_DAC and OUT.*
-
+*Figure 3: Post-synthesis gate-level simulation waveform showing CLK, reset, RV_TO_DAC and OUT.*
 ---
 
 ## 5. Pre-Synthesis vs Post-Synthesis Waveform Comparison
@@ -208,8 +205,7 @@ Both waveforms are opened in GTKWave and compared using the same simulation chec
 
 ### Observation
 
-At the selected checkpoint of 27.53 µs, both pre-synthesis RTL and post-synthesis GLS simulations produce the same digital output (`RV_TO_DAC = 0x088`, decimal 136). This confirms that the digital output is preserved after synthesis.
-
+At the selected checkpoint of 27.53 µs, both pre-synthesis RTL and post-synthesis GLS simulations produce the same digital output (`RV_TO_DAC = 0x088`, decimal 136) and the same analog output (`OUT` ≈ 0.1329 V). This confirms that the functionality is preserved after synthesis.
 
 
 ## 6. Initial X Values and Reset Behavior
@@ -241,8 +237,8 @@ The initial X values are therefore associated with the initialization and reset 
 
 <img width="959" height="539" alt="task3postim1 1" src="https://github.com/user-attachments/assets/10620381-7717-4592-b299-944bde15ad47" />
 
+*Figure 4: Initial pre-synthesis waveform showing unknown values and reset behavior.*
 
-*Figure 6: Initial post-synthesis waveform showing unknown values and reset behavior.*
 
 ---
 # Step 2: 13-Corner Reference Static Timing Analysis (STA)
