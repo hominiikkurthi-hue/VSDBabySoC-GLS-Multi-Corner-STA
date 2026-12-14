@@ -134,9 +134,8 @@ The following signals are compared:
 Parameter	Pre-Synthesis RTL	Post-Synthesis GLS
 Simulation Time	27,530 ns	27,530 ns
 Reset (reset)	0	0
-RV_TO_DAC[9:0]	088	088
+RV_TO_DAC[9:0] (Hex)	088	088
 RV_TO_DAC (Decimal)	136	136
-
 ## 6. Initial X Values and Reset Behavior
 
 During the initial stage of simulation, the `RV_TO_DAC[9:0]` signal displays unknown (`X`) values in both pre-synthesis and post-synthesis simulations.
